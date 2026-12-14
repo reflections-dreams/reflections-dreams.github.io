@@ -1,6 +1,6 @@
 # Capture (For Therapists) - Privacy Policy & Data Deletion
 
-*Last updated: May 2026*
+*Last updated: December 2026*
 
 ## Overview
 
@@ -32,18 +32,18 @@ No clinical data is shared with any third party. The only outbound traffic from 
 
 ### Why we say "HIPAA-aligned" and not "HIPAA-compliant"
 
-HIPAA compliance is achieved by a covered entity (the therapist's practice), not by an app. An app can implement the technical safeguards that HIPAA's Security Rule describes; it cannot deliver a Notice of Privacy Practices to a client on the therapist's behalf, file a breach report with HHS, or sign a Business Associate Agreement with a third-party storage provider. Calling Capture "HIPAA-compliant" would imply that using the app, alone, satisfies HIPAA. It does not, and we do not claim that. "HIPAA-aligned" draws the line honestly: the technical foundation is in the app, the practice itself is yours to run.
+HIPAA compliance is achieved by a covered entity (the therapist's practice), not by an app. An app can provide features that support the technical safeguards HIPAA's Security Rule describes; it cannot deliver a Notice of Privacy Practices to a client on the therapist's behalf, file a breach report with HHS, or sign a Business Associate Agreement with a third-party storage provider. Calling Capture "HIPAA-compliant" would imply that using the app, alone, satisfies HIPAA. It does not, and we do not claim that. "HIPAA-aligned" draws the line honestly: the technical foundation is in the app, the practice itself is yours to run. HIPAA does not regulate Capture itself: Capture has no server and never receives client records.
 
-### What Capture implements
+### What Capture provides
 
-Capture implements the technical safeguards described in 45 CFR §164.312, supported by parts of §164.308 and §164.316:
+Capture provides features that map to the technical safeguards described in 45 CFR §164.312, supported by parts of §164.308 and §164.316:
 
 - **§164.312(a)(1) Access control and §164.312(d) Person or entity authentication**: Capture requires a device lock screen to run; on a device with no lock screen, the app blocks startup. Access is gated by the device's biometric prompt, with the device credential (PIN, pattern, password) as the system fallback. Sensitive actions, such as Wipe All Data, require an additional one-shot biometric prompt that bypasses the session window.
 - **§164.312(a)(2)(iii) Automatic logoff**: after 15 minutes of inactivity in the foreground, or after the app has been backgrounded for 15 minutes, Capture re-prompts for authentication on return. The same idle lock applies to ORS and SRS client-handoff screens; if a client takes longer than 15 minutes on a form, the lock screen appears and the therapist re-authenticates before the session can continue.
 - **§164.312(a)(2)(iv) Encryption and decryption**: the local database is AES-256 encrypted at rest via SQLCipher. The database passphrase is wrapped with an AES-256 GCM key stored in the device's Android Keystore (hardware-backed where the device provides one). Optional backups are AES-256 encrypted before they leave the device, using a PBKDF2-derived key from the backup PIN you set.
 - **§164.312(b) Audit controls**: Capture records create, update, delete, view, export, backup, restore, wipe, authentication-success, authentication-failure, encryption-failure, retention-prune, acknowledge, and EULA-acceptance events. The log is reviewable in Settings, "Activity log" and exportable as CSV. See "Audit Log" below for details.
 - **§164.308(a)(7) Contingency plan**: a first-launch flow guides you to a recovery destination (Google Drive, a local folder, or deferred), so a backup exists in case of device loss. A contingency plan template is included in-app under Settings, "HIPAA Documents".
-- **§164.316(b)(2)(i) Time limit**: §164.316 requires security-policy documentation to be retained for six years; (b)(2)(i) is the time-limit sub-spec. The audit log is the record of activity on those policies, so when you Wipe All Data, Capture first asks you to save a CSV copy of the activity log to a destination you pick; the wipe does not proceed until that copy is written.
+- **§164.316(b)(2)(i) Time limit**: HIPAA sets no retention period for audit logs; Capture keeps six years to match §164.316(b)(2)(i), the six-year retention for HIPAA documentation. When you Wipe All Data, Capture first asks you to save a CSV copy of the activity log to a destination you pick; the wipe does not proceed until that copy is written.
 
 ### What stays your responsibility
 
@@ -58,7 +58,7 @@ The administrative, organisational, and operational requirements of HIPAA cannot
 
 ### Why this matters when choosing a backup destination
 
-- **Google Drive backup**: the encrypted file goes to your own Drive account. Google cannot read its contents. HIPAA's BAA requirement still attaches to Google as a storage provider, and is yours to evaluate.
+- **Google Drive backup**: the encrypted file goes to your own Drive account. It is encrypted with your backup PIN, so Google cannot open it without your PIN. If HIPAA applies to your practice, a BAA with Google is still required, because HHS treats a cloud provider storing encrypted data as a business associate.
 - **Local folder backup**: the encrypted file stays on a device or folder you control. No third party is in the picture; the BAA question does not arise.
 
 Either choice is supported.
